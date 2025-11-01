@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Vitals Assessment</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .patient-info {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .patient-info h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            flex: 1;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .form-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .subsection-title {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin: 25px 0 15px 0;
+            padding-left: 10px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .vitals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .vital-item {
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            transition: all 0.3s ease;
+        }
+        
+        .vital-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .vital-label {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .vital-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+        }
+        
+        .vital-input-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .vital-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .vital-unit {
+            min-width: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .vital-reference {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        .bmi-calculator {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+        }
+        
+        .bmi-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .bmi-result {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .bmi-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .bmi-category {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .blood-pressure-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .bp-item {
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+        }
+        
+        .bp-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .bp-label {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .bp-normal {
+            border-left: 4px solid var(--success);
+        }
+        
+        .bp-elevated {
+            border-left: 4px solid var(--warning);
+        }
+        
+        .bp-high {
+            border-left: 4px solid var(--danger);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .status-normal {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .status-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+        
+        .status-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d5dbdb;
+        }
+        
+        .btn-calculate {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-calculate:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+        }
+        
+        .summary-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .summary-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .summary-list {
+            list-style-type: none;
+        }
+        
+        .summary-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: var(--light);
+            border-radius: 5px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .summary-section {
+            margin-bottom: 25px;
+        }
+        
+        .summary-section-title {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .vitals-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .blood-pressure-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Patient Vitals Assessment</h1>
+            <p>Record and monitor patient vital signs and health metrics</p>
+        </header>
+        
+        <div class="alert alert-success" id="success-alert">
+            Data submitted successfully! The information has been stored in the text file.
+        </div>
+        
+        <div class="patient-info">
+            <h2>Patient Information</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="patient-name">Patient Name *</label>
+                    <input type="text" id="patient-name" placeholder="Enter patient's full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="patient-id">Patient ID *</label>
+                    <input type="text" id="patient-id" placeholder="Enter patient ID" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="patient-age">Age *</label>
+                    <input type="number" id="patient-age" placeholder="Enter age" required min="1" max="120">
+                </div>
+                <div class="form-group">
+                    <label for="patient-gender">Gender *</label>
+                    <select id="patient-gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="visit-date">Visit Date *</label>
+                    <input type="date" id="visit-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="visit-time">Visit Time *</label>
+                    <input type="time" id="visit-time" required>
+                </div>
+            </div>
+        </div>
+        
+        <form id="vitals-form" class="form-container">
+            <!-- VITAL SIGNS SECTION -->
+            <div class="form-section">
+                <h2 class="section-title">Vital Signs & Health Metrics</h2>
+                
+                <div class="subsection-title">Anthropometric Measurements</div>
+                <div class="vitals-grid">
+                    <div class="vital-item">
+                        <div class="vital-label">
+                            <div class="vital-icon">H</div>
+                            Height
+                        </div>
+                        <div class="vital-input-group">
+                            <input type="number" id="height" class="vital-input" placeholder="Enter height" min="50" max="250" step="0.1">
+                            <div class="vital-unit">cm</div>
+                        </div>
+                        <div class="vital-reference">Normal range: 150-190 cm</div>
+                    </div>
+                    
+                    <div class="vital-item">
+                        <div class="vital-label">
+                            <div class="vital-icon">W</div>
+                            Weight
+                        </div>
+                        <div class="vital-input-group">
+                            <input type="number" id="weight" class="vital-input" placeholder="Enter weight" min="20" max="200" step="0.1">
+                            <div class="vital-unit">kg</div>
+                        </div>
+                        <div class="vital-reference">Healthy range varies by height</div>
+                    </div>
+                    
+                    <div class="vital-item">
+                        <div class="vital-label">
+                            <div class="vital-icon">BMI</div>
+                            Body Mass Index
+                        </div>
+                        <div class="vital-input-group">
+                            <input type="number" id="bmi" class="vital-input" placeholder="Auto-calculated" readonly>
+                            <div class="vital-unit">kg/m²</div>
+                        </div>
+                        <div class="vital-reference">Normal: 18.5-24.9</div>
+                    </div>
+                </div>
+                
+                <div class="bmi-calculator">
+                    <div class="bmi-title">BMI Calculator</div>
+                    <button type="button" class="btn btn-calculate" id="calculate-bmi">Calculate BMI</button>
+                    <div class="bmi-result" id="bmi-result">
+                        <div class="bmi-value" id="bmi-value">--</div>
+                        <div class="bmi-category" id="bmi-category">Enter height and weight</div>
+                    </div>
+                </div>
+                
+                <div class="subsection-title">Cardiovascular Metrics</div>
+                <div class="vitals-grid">
+                    <div class="vital-item">
+                        <div class="vital-label">
+                            <div class="vital-icon">BP</div>
+                            Blood Pressure
+                        </div>
+                        <div class="vital-input-group">
+                            <input type="number" id="bp-systolic" class="vital-input" placeholder="Systolic" min="70" max="250">
+                            <div class="vital-unit">/</div>
+                            <input type="number" id="bp-diastolic" class="vital-input" placeholder="Diastolic" min="40" max="150">
+                            <div class="vital-unit">mmHg</div>
+                        </div>
+                        <div class="vital-reference">Normal: 120/80 mmHg</div>
+                    </div>
+                    
+                    <div class="vital-item">
+                        <div class="vital-label">
+                            <div class="vital-icon">HR</div>
+                            Heart Rate
+                        </div>
+                        <div class="vital-input-group">
+                            <input type="number" id="heart-rate" class="vital-input" placeholder="Enter heart rate" min="30" max="200">
+                            <div class="vital-unit">bpm</div>
+                        </div>
+                        <div class="vital-reference">Normal: 60-100 bpm</div>
+                    </div>
+                </div>
+                
+                <div class="blood-pressure-grid">
+                    <div class="bp-item bp-normal">
+                        <div class="bp-value">120/80</div>
+                        <div class="bp-label">Normal</div>
+                    </div>
+                    <div class="bp-item bp-elevated">
+                        <div class="bp-value">120-129/80</div>
+                        <div class="bp-label">Elevated</div>
+                    </div>
+                    <div class="bp-item bp-high">
+                        <div class="bp-value">130+/80+</div>
+                        <div class="bp-label">High</div>
+                    </div>
+                </div>
+                
+                <div class="subsection-title">Metabolic & Respiratory</div>
+                <div class="vitals-grid">
+                    <div class="vital-item">
+                        <div class="vital-label">
+                            <div class="vital-icon">GL</div>
+                            Blood Glucose
+                        </div>
+                        <div class="vital-input-group">
+                            <input type="number" id="blood-glucose" class="vital-input" placeholder="Enter glucose level" min="50" max="500" step="0.1">
+                            <div class="vital-unit">mg/dL</div>
+                        </div>
+                        <div class="vital-reference">Fasting: 70-100 mg/dL</div>
+                    </div>
+                    
+                    <div class="vital-item">
+                        <div class="vital-label">
+                            <div class="vital-icon">SP</div>
+                            Oxygen Saturation
+                        </div>
+                        <div class="vital-input-group">
+                            <input type="number" id="spo2" class="vital-input" placeholder="Enter SpO2" min="70" max="100">
+                            <div class="vital-unit">%</div>
+                        </div>
+                        <div class="vital-reference">Normal: 95-100%</div>
+                    </div>
+                    
+                    <div class="vital-item">
+                        <div class="vital-label">
+                            <div class="vital-icon">RR</div>
+                            Respiratory Rate
+                        </div>
+                        <div class="vital-input-group">
+                            <input type="number" id="respiratory-rate" class="vital-input" placeholder="Enter respiratory rate" min="8" max="40">
+                            <div class="vital-unit">breaths/min</div>
+                        </div>
+                        <div class="vital-reference">Normal: 12-20 breaths/min</div>
+                    </div>
+                </div>
+                
+                <div class="subsection-title">Additional Health Information</div>
+                <div class="vitals-grid">
+                    <div class="vital-item">
+                        <div class="vital-label">
+                            <div class="vital-icon">BT</div>
+                            Blood Type
+                        </div>
+                        <select id="blood-type" class="vital-input">
+                            <option value="">Select Blood Type</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    
+                    <div class="vital-item">
+                        <div class="vital-label">
+                            <div class="vital-icon">T</div>
+                            Temperature
+                        </div>
+                        <div class="vital-input-group">
+                            <input type="number" id="temperature" class="vital-input" placeholder="Enter temperature" min="35" max="42" step="0.1">
+                            <div class="vital-unit">°C</div>
+                        </div>
+                        <div class="vital-reference">Normal: 36.5-37.5°C</div>
+                    </div>
+                    
+                    <div class="vital-item">
+                        <div class="vital-label">
+                            <div class="vital-icon">AC</div>
+                            Abdominal Circumference
+                        </div>
+                        <div class="vital-input-group">
+                            <input type="number" id="waist-circumference" class="vital-input" placeholder="Enter waist size" min="50" max="200" step="0.1">
+                            <div class="vital-unit">cm</div>
+                        </div>
+                        <div class="vital-reference">Men: <94cm, Women: <80cm</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="additional-notes">Additional Notes</label>
+                    <textarea id="additional-notes" placeholder="Any additional observations or comments about the patient's condition"></textarea>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="reset-btn">Reset Form</button>
+                <button type="button" class="btn btn-primary" id="submit-btn">Submit Vitals</button>
+            </div>
+        </form>
+        
+        <div class="summary-container" id="summary-container">
+            <h2 class="summary-title">Patient Vitals Summary</h2>
+            <div id="summary-content"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default date to today
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            document.getElementById('visit-date').value = formattedDate;
+            
+            // Set default time to current time
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('visit-time').value = `${hours}:${minutes}`;
+            
+            // Store vitals data
+            const vitalsData = {
+                height: '',
+                weight: '',
+                bmi: '',
+                bmiCategory: '',
+                bpSystolic: '',
+                bpDiastolic: '',
+                heartRate: '',
+                bloodGlucose: '',
+                spo2: '',
+                respiratoryRate: '',
+                bloodType: '',
+                temperature: '',
+                waistCircumference: '',
+                additionalNotes: ''
+            };
+            
+            // BMI Calculation
+            document.getElementById('calculate-bmi').addEventListener('click', function() {
+                const height = parseFloat(document.getElementById('height').value);
+                const weight = parseFloat(document.getElementById('weight').value);
+                
+                if (isNaN(height) || isNaN(weight) || height <= 0 || weight <= 0) {
+                    alert('Please enter valid height and weight values');
+                    return;
+                }
+                
+                // Calculate BMI: weight (kg) / (height (m) * height (m))
+                const heightInMeters = height / 100;
+                const bmi = weight / (heightInMeters * heightInMeters);
+                const roundedBmi = Math.round(bmi * 10) / 10;
+                
+                // Determine BMI category
+                let bmiCategory = '';
+                let statusClass = '';
+                
+                if (bmi < 18.5) {
+                    bmiCategory = 'Underweight';
+                    statusClass = 'status-warning';
+                } else if (bmi < 25) {
+                    bmiCategory = 'Normal weight';
+                    statusClass = 'status-normal';
+                } else if (bmi < 30) {
+                    bmiCategory = 'Overweight';
+                    statusClass = 'status-warning';
+                } else {
+                    bmiCategory = 'Obese';
+                    statusClass = 'status-danger';
+                }
+                
+                // Update display
+                document.getElementById('bmi').value = roundedBmi;
+                document.getElementById('bmi-value').textContent = roundedBmi;
+                document.getElementById('bmi-category').innerHTML = `${bmiCategory} <span class="status-indicator ${statusClass}">${bmiCategory}</span>`;
+                
+                // Store data
+                vitalsData.height = height;
+                vitalsData.weight = weight;
+                vitalsData.bmi = roundedBmi;
+                vitalsData.bmiCategory = bmiCategory;
+            });
+            
+            // Auto-check vital status
+            function checkVitalStatus(value, normalRange, warningRange) {
+                if (value === '' || isNaN(value)) return '';
+                
+                if (value >= normalRange[0] && value <= normalRange[1]) {
+                    return 'status-normal';
+                } else if (value >= warningRange[0] && value <= warningRange[1]) {
+                    return 'status-warning';
+                } else {
+                    return 'status-danger';
+                }
+            }
+            
+            // Heart rate status
+            document.getElementById('heart-rate').addEventListener('change', function() {
+                const hr = parseInt(this.value);
+                if (isNaN(hr)) return;
+                
+                const status = checkVitalStatus(hr, [60, 100], [50, 110]);
+                this.style.borderColor = status === 'status-normal' ? '#2ecc71' : 
+                                       status === 'status-warning' ? '#f39c12' : '#e74c3c';
+            });
+            
+            // SpO2 status
+            document.getElementById('spo2').addEventListener('change', function() {
+                const spo2 = parseInt(this.value);
+                if (isNaN(spo2)) return;
+                
+                const status = checkVitalStatus(spo2, [95, 100], [90, 94]);
+                this.style.borderColor = status === 'status-normal' ? '#2ecc71' : 
+                                       status === 'status-warning' ? '#f39c12' : '#e74c3c';
+            });
+            
+            // Temperature status
+            document.getElementById('temperature').addEventListener('change', function() {
+                const temp = parseFloat(this.value);
+                if (isNaN(temp)) return;
+                
+                const status = checkVitalStatus(temp, [36.5, 37.5], [36.0, 38.0]);
+                this.style.borderColor = status === 'status-normal' ? '#2ecc71' : 
+                                       status === 'status-warning' ? '#f39c12' : '#e74c3c';
+            });
+            
+            // Reset button handler
+            document.getElementById('reset-btn').addEventListener('click', function() {
+                // Clear patient info
+                document.getElementById('patient-name').value = '';
+                document.getElementById('patient-id').value = '';
+                document.getElementById('patient-age').value = '';
+                document.getElementById('patient-gender').value = '';
+                
+                // Clear all inputs
+                document.querySelectorAll('input, select, textarea').forEach(input => {
+                    if (input.type !== 'button' && input.id !== 'visit-date' && input.id !== 'visit-time') {
+                        input.value = '';
+                    }
+                    input.style.borderColor = '';
+                });
+                
+                // Reset BMI display
+                document.getElementById('bmi-value').textContent = '--';
+                document.getElementById('bmi-category').textContent = 'Enter height and weight';
+                
+                // Reset stored values
+                for (const key in vitalsData) {
+                    vitalsData[key] = '';
+                }
+                
+                // Hide summary
+                document.getElementById('summary-container').style.display = 'none';
+                document.getElementById('success-alert').style.display = 'none';
+            });
+            
+            // Submit button handler
+            document.getElementById('submit-btn').addEventListener('click', function() {
+                // Validate required fields
+                const patientName = document.getElementById('patient-name').value.trim();
+                const patientId = document.getElementById('patient-id').value.trim();
+                const patientAge = document.getElementById('patient-age').value;
+                const patientGender = document.getElementById('patient-gender').value;
+                const visitDate = document.getElementById('visit-date').value;
+                const visitTime = document.getElementById('visit-time').value;
+                
+                if (!patientName || !patientId || !patientAge || !patientGender || !visitDate || !visitTime) {
+                    alert('Please fill in all required fields in Patient Information section');
+                    return;
+                }
+                
+                // Collect vitals data
+                vitalsData.height = document.getElementById('height').value;
+                vitalsData.weight = document.getElementById('weight').value;
+                vitalsData.bpSystolic = document.getElementById('bp-systolic').value;
+                vitalsData.bpDiastolic = document.getElementById('bp-diastolic').value;
+                vitalsData.heartRate = document.getElementById('heart-rate').value;
+                vitalsData.bloodGlucose = document.getElementById('blood-glucose').value;
+                vitalsData.spo2 = document.getElementById('spo2').value;
+                vitalsData.respiratoryRate = document.getElementById('respiratory-rate').value;
+                vitalsData.bloodType = document.getElementById('blood-type').value;
+                vitalsData.temperature = document.getElementById('temperature').value;
+                vitalsData.waistCircumference = document.getElementById('waist-circumference').value;
+                vitalsData.additionalNotes = document.getElementById('additional-notes').value;
+                
+                // Show summary
+                displaySummary();
+                
+                // Show success message
+                document.getElementById('success-alert').style.display = 'block';
+                
+                // Save data to text file
+                saveToTextFile();
+            });
+            
+            // Display summary of assessment
+            function displaySummary() {
+                const summaryContent = document.getElementById('summary-content');
+                summaryContent.innerHTML = '';
+                
+                // Patient info
+                const patientInfoDiv = document.createElement('div');
+                patientInfoDiv.className = 'summary-section';
+                
+                const patientInfoTitle = document.createElement('h3');
+                patientInfoTitle.className = 'summary-section-title';
+                patientInfoTitle.textContent = 'Patient Information';
+                patientInfoDiv.appendChild(patientInfoTitle);
+                
+                const patientInfoList = document.createElement('ul');
+                patientInfoList.className = 'summary-list';
+                
+                const patientName = document.getElementById('patient-name').value;
+                const patientId = document.getElementById('patient-id').value;
+                const patientAge = document.getElementById('patient-age').value;
+                const patientGender = document.getElementById('patient-gender').value;
+                const visitDate = document.getElementById('visit-date').value;
+                const visitTime = document.getElementById('visit-time').value;
+                
+                patientInfoList.innerHTML = `
+                    <li class="summary-item">Name: ${patientName}</li>
+                    <li class="summary-item">ID: ${patientId}</li>
+                    <li class="summary-item">Age: ${patientAge}</li>
+                    <li class="summary-item">Gender: ${patientGender}</li>
+                    <li class="summary-item">Visit Date: ${visitDate}</li>
+                    <li class="summary-item">Visit Time: ${visitTime}</li>
+                `;
+                
+                patientInfoDiv.appendChild(patientInfoList);
+                summaryContent.appendChild(patientInfoDiv);
+                
+                // Vitals Summary
+                const vitalsDiv = document.createElement('div');
+                vitalsDiv.className = 'summary-section';
+                
+                const vitalsTitle = document.createElement('h3');
+                vitalsTitle.className = 'summary-section-title';
+                vitalsTitle.textContent = 'Vital Signs Summary';
+                vitalsDiv.appendChild(vitalsTitle);
+                
+                const vitalsList = document.createElement('ul');
+                vitalsList.className = 'summary-list';
+                
+                let vitalsHTML = '';
+                
+                if (vitalsData.height && vitalsData.weight) {
+                    vitalsHTML += `
+                        <li class="summary-item"><strong>Height:</strong> ${vitalsData.height} cm</li>
+                        <li class="summary-item"><strong>Weight:</strong> ${vitalsData.weight} kg</li>
+                        <li class="summary-item"><strong>BMI:</strong> ${vitalsData.bmi} (${vitalsData.bmiCategory})</li>
+                    `;
+                }
+                
+                if (vitalsData.bpSystolic && vitalsData.bpDiastolic) {
+                    vitalsHTML += `<li class="summary-item"><strong>Blood Pressure:</strong> ${vitalsData.bpSystolic}/${vitalsData.bpDiastolic} mmHg</li>`;
+                }
+                
+                if (vitalsData.heartRate) {
+                    vitalsHTML += `<li class="summary-item"><strong>Heart Rate:</strong> ${vitalsData.heartRate} bpm</li>`;
+                }
+                
+                if (vitalsData.bloodGlucose) {
+                    vitalsHTML += `<li class="summary-item"><strong>Blood Glucose:</strong> ${vitalsData.bloodGlucose} mg/dL</li>`;
+                }
+                
+                if (vitalsData.spo2) {
+                    vitalsHTML += `<li class="summary-item"><strong>Oxygen Saturation:</strong> ${vitalsData.spo2}%</li>`;
+                }
+                
+                if (vitalsData.respiratoryRate) {
+                    vitalsHTML += `<li class="summary-item"><strong>Respiratory Rate:</strong> ${vitalsData.respiratoryRate} breaths/min</li>`;
+                }
+                
+                if (vitalsData.bloodType) {
+                    vitalsHTML += `<li class="summary-item"><strong>Blood Type:</strong> ${vitalsData.bloodType}</li>`;
+                }
+                
+                if (vitalsData.temperature) {
+                    vitalsHTML += `<li class="summary-item"><strong>Temperature:</strong> ${vitalsData.temperature}°C</li>`;
+                }
+                
+                if (vitalsData.waistCircumference) {
+                    vitalsHTML += `<li class="summary-item"><strong>Waist Circumference:</strong> ${vitalsData.waistCircumference} cm</li>`;
+                }
+                
+                if (vitalsData.additionalNotes) {
+                    vitalsHTML += `<li class="summary-item"><strong>Additional Notes:</strong> ${vitalsData.additionalNotes}</li>`;
+                }
+                
+                if (!vitalsHTML) {
+                    vitalsHTML = '<li class="summary-item">No vital signs recorded</li>';
+                }
+                
+                vitalsList.innerHTML = vitalsHTML;
+                vitalsDiv.appendChild(vitalsList);
+                summaryContent.appendChild(vitalsDiv);
+                
+                document.getElementById('summary-container').style.display = 'block';
+            }
+            
+            // Save data to text file
+            function saveToTextFile() {
+                // Get patient information
+                const patientName = document.getElementById('patient-name').value.trim();
+                const patientId = document.getElementById('patient-id').value.trim();
+                const patientAge = document.getElementById('patient-age').value;
+                const patientGender = document.getElementById('patient-gender').value;
+                const visitDate = document.getElementById('visit-date').value;
+                const visitTime = document.getElementById('visit-time').value;
+                
+                // Create a formatted string with the data
+                let dataString = "";
+                
+                // Create the data row with pipe-separated values
+                dataString += `${patientName}|${patientId}|${patientAge}|${patientGender}|${visitDate}|${visitTime}|`;
+                dataString += `${vitalsData.height}|${vitalsData.weight}|${vitalsData.bmi}|${vitalsData.bmiCategory}|`;
+                dataString += `${vitalsData.bpSystolic}|${vitalsData.bpDiastolic}|${vitalsData.heartRate}|`;
+                dataString += `${vitalsData.bloodGlucose}|${vitalsData.spo2}|${vitalsData.respiratoryRate}|`;
+                dataString += `${vitalsData.bloodType}|${vitalsData.temperature}|${vitalsData.waistCircumference}|`;
+                dataString += `${vitalsData.additionalNotes}\n`;
+                
+                // Check if file exists and read existing data
+                let existingData = "";
+                try {
+                    // This is a simplified approach - in a real application, you would use server-side code
+                    // to read the existing file
+                    console.log("In a real application, we would read the existing file here");
+                } catch (e) {
+                    // File doesn't exist yet, create header
+                    existingData = "Patient Name|Patient ID|Age|Gender|Visit Date|Visit Time|Height (cm)|Weight (kg)|BMI|BMI Category|BP Systolic|BP Diastolic|Heart Rate (bpm)|Blood Glucose (mg/dL)|SpO2 (%)|Respiratory Rate|Blood Type|Temperature (°C)|Waist Circumference (cm)|Additional Notes\n";
+                }
+                
+                // Create a blob with the data
+                const blob = new Blob([existingData + dataString], { type: 'text/plain' });
+                
+                // Create a download link
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'patients-vitals-form.txt';
+                
+                // Trigger the download
+                document.body.appendChild(a);
+                a.click();
+                
+                // Clean up
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(a.href);
+                }, 100);
+            }
+        });
+    </script>
+</body>
+</html>
+

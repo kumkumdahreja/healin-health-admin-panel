@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program-Specific Inputs Assessment</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .patient-info {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .patient-info h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            flex: 1;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .form-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .subsection-title {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin: 25px 0 15px 0;
+            padding-left: 10px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .program-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .program-card {
+            padding: 25px;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .program-card.selected {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--secondary);
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+        
+        .program-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .program-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .program-1day .program-icon { background-color: #3498db; }
+        .program-3day .program-icon { background-color: #2ecc71; }
+        .program-7day .program-icon { background-color: #f39c12; }
+        .program-14day .program-icon { background-color: #e74c3c; }
+        .program-21day .program-icon { background-color: #9b59b6; }
+        .program-ongoing .program-icon { background-color: #1abc9c; }
+        
+        .program-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        
+        .program-duration {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .program-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .intensity-options, .format-options, .financial-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .intensity-card, .format-card, .financial-card {
+            flex: 1;
+            min-width: 200px;
+            padding: 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .intensity-card:hover, .format-card:hover, .financial-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .intensity-card.selected, .format-card.selected, .financial-card.selected {
+            border-color: var(--secondary);
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .intensity-light { border-left: 4px solid #2ecc71; }
+        .intensity-moderate { border-left: 4px solid #f39c12; }
+        .intensity-intensive { border-left: 4px solid #e74c3c; }
+        
+        .format-residential { border-left: 4px solid #3498db; }
+        .format-daycare { border-left: 4px solid #9b59b6; }
+        .format-outpatient { border-left: 4px solid #1abc9c; }
+        .format-virtual { border-left: 4px solid #e67e22; }
+        
+        .financial-budget { border-left: 4px solid #e74c3c; }
+        .financial-moderate { border-left: 4px solid #f39c12; }
+        .financial-premium { border-left: 4px solid #2ecc71; }
+        
+        .option-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .option-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .motivation-scale {
+            margin: 25px 0;
+        }
+        
+        .scale-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .scale-input {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .scale-slider {
+            flex: 1;
+        }
+        
+        .scale-value {
+            min-width: 40px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+        
+        .motivation-levels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .motivation-level {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #666;
+            flex: 1;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d5dbdb;
+        }
+        
+        .summary-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .summary-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .summary-list {
+            list-style-type: none;
+        }
+        
+        .summary-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: var(--light);
+            border-radius: 5px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .summary-section {
+            margin-bottom: 25px;
+        }
+        
+        .summary-section-title {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .program-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .intensity-options, .format-options, .financial-options {
+                flex-direction: column;
+            }
+            
+            .scale-input {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Program-Specific Inputs Assessment</h1>
+            <p>Select appropriate treatment programs based on patient needs and preferences</p>
+        </header>
+        
+        <div class="alert alert-success" id="success-alert">
+            Data submitted successfully! The information has been stored in the text file.
+        </div>
+        
+        <div class="patient-info">
+            <h2>Patient Information</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="patient-name">Patient Name *</label>
+                    <input type="text" id="patient-name" placeholder="Enter patient's full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="patient-id">Patient ID *</label>
+                    <input type="text" id="patient-id" placeholder="Enter patient ID" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="patient-age">Age *</label>
+                    <input type="number" id="patient-age" placeholder="Enter age" required min="1" max="120">
+                </div>
+                <div class="form-group">
+                    <label for="patient-gender">Gender *</label>
+                    <select id="patient-gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="visit-date">Visit Date *</label>
+                    <input type="date" id="visit-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="visit-time">Visit Time *</label>
+                    <input type="time" id="visit-time" required>
+                </div>
+            </div>
+        </div>
+        
+        <form id="program-form" class="form-container">
+            <!-- G. PROGRAM-SPECIFIC INPUTS -->
+            <div class="form-section">
+                <h2 class="section-title">G. PROGRAM-SPECIFIC INPUTS</h2>
+                
+                <div class="subsection-title">Program Type</div>
+                <div class="program-options">
+                    <!-- 1-Day Program -->
+                    <div class="program-card program-1day" data-program="1-Day">
+                        <div class="program-header">
+                            <div class="program-icon">1</div>
+                            <div>
+                                <div class="program-title">1-Day Program</div>
+                                <div class="program-duration">Assessment & Consultation</div>
+                            </div>
+                        </div>
+                        <div class="program-desc">
+                            Comprehensive assessment and personalized consultation for treatment planning
+                        </div>
+                    </div>
+                    
+                    <!-- 3-Day Program -->
+                    <div class="program-card program-3day" data-program="3-Day">
+                        <div class="program-header">
+                            <div class="program-icon">3</div>
+                            <div>
+                                <div class="program-title">3-Day Program</div>
+                                <div class="program-duration">Short Intensive/Booster</div>
+                            </div>
+                        </div>
+                        <div class="program-desc">
+                            Short intensive program for quick results or as a booster to previous treatments
+                        </div>
+                    </div>
+                    
+                    <!-- 7-Day Program -->
+                    <div class="program-card program-7day" data-program="7-Day">
+                        <div class="program-header">
+                            <div class="program-icon">7</div>
+                            <div>
+                                <div class="program-title">7-Day Program</div>
+                                <div class="program-duration">Core Intervention</div>
+                            </div>
+                        </div>
+                        <div class="program-desc">
+                            Core therapeutic intervention program for most health conditions
+                        </div>
+                    </div>
+                    
+                    <!-- 14-Day Program -->
+                    <div class="program-card program-14day" data-program="14-Day">
+                        <div class="program-header">
+                            <div class="program-icon">14</div>
+                            <div>
+                                <div class="program-title">14-Day Program</div>
+                                <div class="program-duration">Comprehensive Program</div>
+                            </div>
+                        </div>
+                        <div class="program-desc">
+                            Comprehensive program for complex conditions requiring extended therapy
+                        </div>
+                    </div>
+                    
+                    <!-- 21-Day Program -->
+                    <div class="program-card program-21day" data-program="21-Day">
+                        <div class="program-header">
+                            <div class="program-icon">21</div>
+                            <div>
+                                <div class="program-title">21-Day Program</div>
+                                <div class="program-duration">Intensive Transformation</div>
+                            </div>
+                        </div>
+                        <div class="program-desc">
+                            Intensive transformation program for complete lifestyle and health overhaul
+                        </div>
+                    </div>
+                    
+                    <!-- Ongoing Program -->
+                    <div class="program-card program-ongoing" data-program="Ongoing">
+                        <div class="program-header">
+                            <div class="program-icon">∞</div>
+                            <div>
+                                <div class="program-title">Ongoing Program</div>
+                                <div class="program-duration">Virtual/Chronic Disease Management</div>
+                            </div>
+                        </div>
+                        <div class="program-desc">
+                            Long-term virtual program for chronic disease management (8-12 weeks)
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection-title">Intensity Preference</div>
+                <div class="intensity-options">
+                    <div class="intensity-card intensity-light" data-intensity="Light">
+                        <div class="option-title">Light Intensity</div>
+                        <div class="option-desc">Gentle therapies, suitable for patients with complications or elderly</div>
+                    </div>
+                    <div class="intensity-card intensity-moderate" data-intensity="Moderate">
+                        <div class="option-title">Moderate Intensity</div>
+                        <div class="option-desc">Standard protocols suitable for most patients</div>
+                    </div>
+                    <div class="intensity-card intensity-intensive" data-intensity="Intensive">
+                        <div class="option-title">Intensive</div>
+                        <div class="option-desc">Vigorous approach for motivated, younger patients with fewer contraindications</div>
+                    </div>
+                </div>
+                
+                <div class="subsection-title">Program Format</div>
+                <div class="format-options">
+                    <div class="format-card format-residential" data-format="Residential">
+                        <div class="option-title">Residential</div>
+                        <div class="option-desc">Stay at center 24/7 for full immersion and complete focus on healing</div>
+                    </div>
+                    <div class="format-card format-daycare" data-format="Day-Care">
+                        <div class="option-title">Day-Care</div>
+                        <div class="option-desc">8-10 hours/day at center, return home in evenings for family support</div>
+                    </div>
+                    <div class="format-card format-outpatient" data-format="Outpatient">
+                        <div class="option-title">Outpatient</div>
+                        <div class="option-desc">Brief visits (1-3 hours), mostly home-based with periodic check-ins</div>
+                    </div>
+                    <div class="format-card format-virtual" data-format="Virtual/Hybrid">
+                        <div class="option-title">Virtual/Hybrid</div>
+                        <div class="option-desc">Remote monitoring with periodic in-person visits for comprehensive care</div>
+                    </div>
+                </div>
+                
+                <div class="subsection-title">Patient Motivation</div>
+                <div class="motivation-scale">
+                    <div class="scale-container">
+                        <div class="scale-input">
+                            <input type="range" id="motivation-level" class="scale-slider" min="1" max="10" value="5">
+                            <div class="scale-value" id="motivation-value">5</div>
+                        </div>
+                        <div class="scale-labels">
+                            <span>Low Motivation</span>
+                            <span>High Motivation</span>
+                        </div>
+                        <div class="motivation-levels">
+                            <div class="motivation-level">1-3: Low<br>(needs motivational work)</div>
+                            <div class="motivation-level">4-6: Moderate<br>(standard support)</div>
+                            <div class="motivation-level">7-10: High<br>(accelerated progress)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection-title">Financial Capacity</div>
+                <div class="financial-options">
+                    <div class="financial-card financial-budget" data-financial="Budget-constrained">
+                        <div class="option-title">Budget-Constrained</div>
+                        <div class="option-desc">Subsidized programs, group therapies, shorter duration options</div>
+                    </div>
+                    <div class="financial-card financial-moderate" data-financial="Moderate">
+                        <div class="option-title">Moderate</div>
+                        <div class="option-desc">Standard programs with balanced cost and comprehensive care</div>
+                    </div>
+                    <div class="financial-card financial-premium" data-financial="Premium">
+                        <div class="option-title">Premium</div>
+                        <div class="option-desc">Extended programs, private therapists, luxury amenities and accommodations</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="reset-btn">Reset Form</button>
+                <button type="button" class="btn btn-primary" id="submit-btn">Submit Program Selection</button>
+            </div>
+        </form>
+        
+        <div class="summary-container" id="summary-container">
+            <h2 class="summary-title">Program Selection Summary</h2>
+            <div id="summary-content"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default date to today
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            document.getElementById('visit-date').value = formattedDate;
+            
+            // Set default time to current time
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('visit-time').value = `${hours}:${minutes}`;
+            
+            // Store selected values
+            const selectedValues = {
+                programType: '',
+                intensity: '',
+                format: '',
+                motivation: 5,
+                financial: ''
+            };
+            
+            // Program type selection handling
+            document.querySelectorAll('.program-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove selected class from all program cards
+                    document.querySelectorAll('.program-card').forEach(c => {
+                        c.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked card
+                    this.classList.add('selected');
+                    
+                    // Store the selected value
+                    selectedValues.programType = this.getAttribute('data-program');
+                });
+            });
+            
+            // Intensity selection handling
+            document.querySelectorAll('.intensity-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove selected class from all intensity cards
+                    document.querySelectorAll('.intensity-card').forEach(c => {
+                        c.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked card
+                    this.classList.add('selected');
+                    
+                    // Store the selected value
+                    selectedValues.intensity = this.getAttribute('data-intensity');
+                });
+            });
+            
+            // Format selection handling
+            document.querySelectorAll('.format-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove selected class from all format cards
+                    document.querySelectorAll('.format-card').forEach(c => {
+                        c.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked card
+                    this.classList.add('selected');
+                    
+                    // Store the selected value
+                    selectedValues.format = this.getAttribute('data-format');
+                });
+            });
+            
+            // Financial selection handling
+            document.querySelectorAll('.financial-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove selected class from all financial cards
+                    document.querySelectorAll('.financial-card').forEach(c => {
+                        c.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked card
+                    this.classList.add('selected');
+                    
+                    // Store the selected value
+                    selectedValues.financial = this.getAttribute('data-financial');
+                });
+            });
+            
+            // Motivation level slider
+            const motivationSlider = document.getElementById('motivation-level');
+            const motivationValue = document.getElementById('motivation-value');
+            
+            motivationSlider.addEventListener('input', function() {
+                motivationValue.textContent = this.value;
+                selectedValues.motivation = this.value;
+            });
+            
+            // Reset button handler
+            document.getElementById('reset-btn').addEventListener('click', function() {
+                // Clear patient info
+                document.getElementById('patient-name').value = '';
+                document.getElementById('patient-id').value = '';
+                document.getElementById('patient-age').value = '';
+                document.getElementById('patient-gender').value = '';
+                
+                // Clear all selections
+                document.querySelectorAll('.program-card, .intensity-card, .format-card, .financial-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                
+                // Reset motivation slider
+                motivationSlider.value = 5;
+                motivationValue.textContent = '5';
+                
+                // Reset stored values
+                selectedValues.programType = '';
+                selectedValues.intensity = '';
+                selectedValues.format = '';
+                selectedValues.motivation = 5;
+                selectedValues.financial = '';
+                
+                // Hide summary
+                document.getElementById('summary-container').style.display = 'none';
+                document.getElementById('success-alert').style.display = 'none';
+            });
+            
+            // Submit button handler
+            document.getElementById('submit-btn').addEventListener('click', function() {
+                // Validate required fields
+                const patientName = document.getElementById('patient-name').value.trim();
+                const patientId = document.getElementById('patient-id').value.trim();
+                const patientAge = document.getElementById('patient-age').value;
+                const patientGender = document.getElementById('patient-gender').value;
+                const visitDate = document.getElementById('visit-date').value;
+                const visitTime = document.getElementById('visit-time').value;
+                
+                if (!patientName || !patientId || !patientAge || !patientGender || !visitDate || !visitTime) {
+                    alert('Please fill in all required fields in Patient Information section');
+                    return;
+                }
+                
+                if (!selectedValues.programType) {
+                    alert('Please select a Program Type');
+                    return;
+                }
+                
+                if (!selectedValues.intensity) {
+                    alert('Please select an Intensity Preference');
+                    return;
+                }
+                
+                if (!selectedValues.format) {
+                    alert('Please select a Program Format');
+                    return;
+                }
+                
+                if (!selectedValues.financial) {
+                    alert('Please select a Financial Capacity option');
+                    return;
+                }
+                
+                // Show summary
+                displaySummary();
+                
+                // Show success message
+                document.getElementById('success-alert').style.display = 'block';
+                
+                // Save data to text file
+                saveToTextFile();
+            });
+            
+            // Display summary of assessment
+            function displaySummary() {
+                const summaryContent = document.getElementById('summary-content');
+                summaryContent.innerHTML = '';
+                
+                // Patient info
+                const patientInfoDiv = document.createElement('div');
+                patientInfoDiv.className = 'summary-section';
+                
+                const patientInfoTitle = document.createElement('h3');
+                patientInfoTitle.className = 'summary-section-title';
+                patientInfoTitle.textContent = 'Patient Information';
+                patientInfoDiv.appendChild(patientInfoTitle);
+                
+                const patientInfoList = document.createElement('ul');
+                patientInfoList.className = 'summary-list';
+                
+                const patientName = document.getElementById('patient-name').value;
+                const patientId = document.getElementById('patient-id').value;
+                const patientAge = document.getElementById('patient-age').value;
+                const patientGender = document.getElementById('patient-gender').value;
+                const visitDate = document.getElementById('visit-date').value;
+                const visitTime = document.getElementById('visit-time').value;
+                
+                patientInfoList.innerHTML = `
+                    <li class="summary-item">Name: ${patientName}</li>
+                    <li class="summary-item">ID: ${patientId}</li>
+                    <li class="summary-item">Age: ${patientAge}</li>
+                    <li class="summary-item">Gender: ${patientGender}</li>
+                    <li class="summary-item">Visit Date: ${visitDate}</li>
+                    <li class="summary-item">Visit Time: ${visitTime}</li>
+                `;
+                
+                patientInfoDiv.appendChild(patientInfoList);
+                summaryContent.appendChild(patientInfoDiv);
+                
+                // Program Selection
+                const programDiv = document.createElement('div');
+                programDiv.className = 'summary-section';
+                
+                const programTitle = document.createElement('h3');
+                programTitle.className = 'summary-section-title';
+                programTitle.textContent = 'Program Selection';
+                programDiv.appendChild(programTitle);
+                
+                const programList = document.createElement('ul');
+                programList.className = 'summary-list';
+                
+                let motivationText = '';
+                if (selectedValues.motivation <= 3) {
+                    motivationText = 'Low (needs motivational work first)';
+                } else if (selectedValues.motivation <= 6) {
+                    motivationText = 'Moderate (standard support)';
+                } else {
+                    motivationText = 'High (leverage for accelerated progress)';
+                }
+                
+                programList.innerHTML = `
+                    <li class="summary-item"><strong>Program Type:</strong> ${selectedValues.programType}</li>
+                    <li class="summary-item"><strong>Intensity:</strong> ${selectedValues.intensity}</li>
+                    <li class="summary-item"><strong>Format:</strong> ${selectedValues.format}</li>
+                    <li class="summary-item"><strong>Patient Motivation:</strong> ${selectedValues.motivation}/10 - ${motivationText}</li>
+                    <li class="summary-item"><strong>Financial Capacity:</strong> ${selectedValues.financial}</li>
+                `;
+                
+                programDiv.appendChild(programList);
+                summaryContent.appendChild(programDiv);
+                
+                document.getElementById('summary-container').style.display = 'block';
+            }
+            
+            // Save data to text file
+            function saveToTextFile() {
+                // Get patient information
+                const patientName = document.getElementById('patient-name').value.trim();
+                const patientId = document.getElementById('patient-id').value.trim();
+                const patientAge = document.getElementById('patient-age').value;
+                const patientGender = document.getElementById('patient-gender').value;
+                const visitDate = document.getElementById('visit-date').value;
+                const visitTime = document.getElementById('visit-time').value;
+                
+                // Create a formatted string with the data
+                let dataString = "";
+                
+                // Create the data row with pipe-separated values
+                dataString += `${patientName}|${patientId}|${patientAge}|${patientGender}|${visitDate}|${visitTime}|`;
+                dataString += `${selectedValues.programType}|${selectedValues.intensity}|${selectedValues.format}|`;
+                dataString += `${selectedValues.motivation}|${selectedValues.financial}\n`;
+                
+                // Check if file exists and read existing data
+                let existingData = "";
+                try {
+                    // This is a simplified approach - in a real application, you would use server-side code
+                    // to read the existing file
+                    console.log("In a real application, we would read the existing file here");
+                } catch (e) {
+                    // File doesn't exist yet, create header
+                    existingData = "Patient Name|Patient ID|Age|Gender|Visit Date|Visit Time|Program Type|Intensity|Format|Motivation Level|Financial Capacity\n";
+                }
+                
+                // Create a blob with the data
+                const blob = new Blob([existingData + dataString], { type: 'text/plain' });
+                
+                // Create a download link
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'input-form-g.txt';
+                
+                // Trigger the download
+                document.body.appendChild(a);
+                a.click();
+                
+                // Clean up
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(a.href);
+                }, 100);
+            }
+        });
+    </script>
+</body>
+</html>

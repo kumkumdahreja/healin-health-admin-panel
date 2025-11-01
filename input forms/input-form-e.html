@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Diagnostic Parameters Assessment</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .patient-info {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .patient-info h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            flex: 1;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .form-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-section:last-child {
+            border-bottom: none;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .subsection-title {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin: 25px 0 15px 0;
+            padding-left: 10px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .parameter-group {
+            margin-bottom: 25px;
+        }
+        
+        .parameter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .parameter-item {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .parameter-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .parameter-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .parameter-input:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+        
+        .parameter-unit {
+            color: #666;
+            font-size: 0.9rem;
+            margin-left: 5px;
+        }
+        
+        .reference-range {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .assessment-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .assessment-card {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .assessment-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .assessment-card.selected {
+            border-color: var(--secondary);
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+        
+        .assessment-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .assessment-desc {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .lab-category {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+        
+        .lab-category-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary);
+            padding-bottom: 5px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d5dbdb;
+        }
+        
+        .summary-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            display: none;
+        }
+        
+        .summary-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .summary-list {
+            list-style-type: none;
+        }
+        
+        .summary-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: var(--light);
+            border-radius: 5px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .summary-section {
+            margin-bottom: 25px;
+        }
+        
+        .summary-section-title {
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .parameter-row {
+                flex-direction: column;
+            }
+            
+            .assessment-options {
+                flex-direction: column;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Advanced Diagnostic Parameters Assessment</h1>
+            <p>Collect HRV, GSR, TEWL, and comprehensive laboratory data for patient assessment</p>
+        </header>
+        
+        <div class="alert alert-success" id="success-alert">
+            Data submitted successfully! The information has been stored in the text file.
+        </div>
+        
+        <div class="patient-info">
+            <h2>Patient Information</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="patient-name">Patient Name *</label>
+                    <input type="text" id="patient-name" placeholder="Enter patient's full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="patient-id">Patient ID *</label>
+                    <input type="text" id="patient-id" placeholder="Enter patient ID" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="patient-age">Age *</label>
+                    <input type="number" id="patient-age" placeholder="Enter age" required min="1" max="120">
+                </div>
+                <div class="form-group">
+                    <label for="patient-gender">Gender *</label>
+                    <select id="patient-gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="visit-date">Visit Date *</label>
+                    <input type="date" id="visit-date" required>
+                </div>
+                <div class="form-group">
+                    <label for="visit-time">Visit Time *</label>
+                    <input type="time" id="visit-time" required>
+                </div>
+            </div>
+        </div>
+        
+        <form id="diagnostic-form" class="form-container">
+            <!-- E. ADVANCED DIAGNOSTIC PARAMETERS -->
+            <div class="form-section">
+                <h2 class="section-title">E. ADVANCED DIAGNOSTIC PARAMETERS</h2>
+                
+                <div class="subsection-title">HRV (Heart Rate Variability)</div>
+                <div class="parameter-group">
+                    <div class="parameter-row">
+                        <div class="parameter-item">
+                            <label class="parameter-label">SDNN (ms)</label>
+                            <input type="text" class="parameter-input" id="hrv-sdnn" placeholder="Enter value">
+                            <div class="reference-range">Reference: &lt; 40 (Low/Stress) | 40-100 (Normal) | &gt; 100 (High)</div>
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">RMSSD (ms)</label>
+                            <input type="text" class="parameter-input" id="hrv-rmssd" placeholder="Enter value">
+                            <div class="reference-range">Reference: &lt; 30 (Low) | 30-50 (Normal) | &gt; 50 (Good)</div>
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">LF/HF Ratio</label>
+                            <input type="text" class="parameter-input" id="hrv-lfhf" placeholder="Enter value">
+                            <div class="reference-range">Reference: &gt; 2.5 (Sympathetic) | 1.5-2.5 (Balanced) | &lt; 1.5 (Parasympathetic)</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection-title">GSR (Galvanic Skin Response)</div>
+                <div class="assessment-options" id="gsr-assessment">
+                    <div class="assessment-card" data-value="High">
+                        <div class="assessment-title">High Stress</div>
+                        <div class="assessment-desc">Elevated stress response</div>
+                    </div>
+                    <div class="assessment-card" data-value="Moderate">
+                        <div class="assessment-title">Moderate Stress</div>
+                        <div class="assessment-desc">Moderate stress levels</div>
+                    </div>
+                    <div class="assessment-card" data-value="Low">
+                        <div class="assessment-title">Low Stress</div>
+                        <div class="assessment-desc">Low stress response</div>
+                    </div>
+                </div>
+                
+                <div class="subsection-title">TEWL (Transepidermal Water Loss)</div>
+                <div class="assessment-options" id="tewl-assessment">
+                    <div class="assessment-card" data-value="Dehydrated">
+                        <div class="assessment-title">Dehydrated</div>
+                        <div class="assessment-desc">High water loss, poor skin barrier</div>
+                    </div>
+                    <div class="assessment-card" data-value="Normal">
+                        <div class="assessment-title">Normal</div>
+                        <div class="assessment-desc">Normal hydration levels</div>
+                    </div>
+                    <div class="assessment-card" data-value="Well-hydrated">
+                        <div class="assessment-title">Well-hydrated</div>
+                        <div class="assessment-desc">Low water loss, good skin barrier</div>
+                    </div>
+                </div>
+                
+                <div class="subsection-title">Laboratory Ranges (Condition-Specific)</div>
+                
+                <!-- Glucose -->
+                <div class="lab-category">
+                    <div class="lab-category-title">Glucose Metabolism</div>
+                    <div class="parameter-row">
+                        <div class="parameter-item">
+                            <label class="parameter-label">Fasting Glucose <span class="parameter-unit">(mg/dL)</span></label>
+                            <input type="text" class="parameter-input" id="glucose-fasting" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">Post-prandial Glucose <span class="parameter-unit">(mg/dL)</span></label>
+                            <input type="text" class="parameter-input" id="glucose-pp" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">HbA1c <span class="parameter-unit">(%)</span></label>
+                            <input type="text" class="parameter-input" id="glucose-hba1c" placeholder="Enter value">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Lipids -->
+                <div class="lab-category">
+                    <div class="lab-category-title">Lipid Profile</div>
+                    <div class="parameter-row">
+                        <div class="parameter-item">
+                            <label class="parameter-label">Total Cholesterol <span class="parameter-unit">(mg/dL)</span></label>
+                            <input type="text" class="parameter-input" id="lipid-total" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">LDL <span class="parameter-unit">(mg/dL)</span></label>
+                            <input type="text" class="parameter-input" id="lipid-ldl" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">HDL <span class="parameter-unit">(mg/dL)</span></label>
+                            <input type="text" class="parameter-input" id="lipid-hdl" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">Triglycerides <span class="parameter-unit">(mg/dL)</span></label>
+                            <input type="text" class="parameter-input" id="lipid-triglycerides" placeholder="Enter value">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Liver -->
+                <div class="lab-category">
+                    <div class="lab-category-title">Liver Function</div>
+                    <div class="parameter-row">
+                        <div class="parameter-item">
+                            <label class="parameter-label">AST <span class="parameter-unit">(U/L)</span></label>
+                            <input type="text" class="parameter-input" id="liver-ast" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">ALT <span class="parameter-unit">(U/L)</span></label>
+                            <input type="text" class="parameter-input" id="liver-alt" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">GGT <span class="parameter-unit">(U/L)</span></label>
+                            <input type="text" class="parameter-input" id="liver-ggt" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">Bilirubin <span class="parameter-unit">(mg/dL)</span></label>
+                            <input type="text" class="parameter-input" id="liver-bilirubin" placeholder="Enter value">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Kidney -->
+                <div class="lab-category">
+                    <div class="lab-category-title">Kidney Function</div>
+                    <div class="parameter-row">
+                        <div class="parameter-item">
+                            <label class="parameter-label">Creatinine <span class="parameter-unit">(mg/dL)</span></label>
+                            <input type="text" class="parameter-input" id="kidney-creatinine" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">eGFR <span class="parameter-unit">(mL/min/1.73m²)</span></label>
+                            <input type="text" class="parameter-input" id="kidney-egfr" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">Urea <span class="parameter-unit">(mg/dL)</span></label>
+                            <input type="text" class="parameter-input" id="kidney-urea" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">Microalbumin <span class="parameter-unit">(mg/L)</span></label>
+                            <input type="text" class="parameter-input" id="kidney-microalbumin" placeholder="Enter value">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Thyroid -->
+                <div class="lab-category">
+                    <div class="lab-category-title">Thyroid Function</div>
+                    <div class="parameter-row">
+                        <div class="parameter-item">
+                            <label class="parameter-label">TSH <span class="parameter-unit">(mIU/L)</span></label>
+                            <input type="text" class="parameter-input" id="thyroid-tsh" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">T3 <span class="parameter-unit">(pg/mL)</span></label>
+                            <input type="text" class="parameter-input" id="thyroid-t3" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">T4 <span class="parameter-unit">(ng/dL)</span></label>
+                            <input type="text" class="parameter-input" id="thyroid-t4" placeholder="Enter value">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Inflammatory -->
+                <div class="lab-category">
+                    <div class="lab-category-title">Inflammatory Markers</div>
+                    <div class="parameter-row">
+                        <div class="parameter-item">
+                            <label class="parameter-label">CRP <span class="parameter-unit">(mg/L)</span></label>
+                            <input type="text" class="parameter-input" id="inflammatory-crp" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">ESR <span class="parameter-unit">(mm/hr)</span></label>
+                            <input type="text" class="parameter-input" id="inflammatory-esr" placeholder="Enter value">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hormones -->
+                <div class="lab-category">
+                    <div class="lab-category-title">Hormonal Profile</div>
+                    <div class="parameter-row">
+                        <div class="parameter-item">
+                            <label class="parameter-label">Insulin <span class="parameter-unit">(μIU/mL)</span></label>
+                            <input type="text" class="parameter-input" id="hormone-insulin" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">Cortisol <span class="parameter-unit">(μg/dL)</span></label>
+                            <input type="text" class="parameter-input" id="hormone-cortisol" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">Testosterone <span class="parameter-unit">(ng/dL)</span></label>
+                            <input type="text" class="parameter-input" id="hormone-testosterone" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">Estrogen <span class="parameter-unit">(pg/mL)</span></label>
+                            <input type="text" class="parameter-input" id="hormone-estrogen" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">Progesterone <span class="parameter-unit">(ng/mL)</span></label>
+                            <input type="text" class="parameter-input" id="hormone-progesterone" placeholder="Enter value">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Vitamins/Minerals -->
+                <div class="lab-category">
+                    <div class="lab-category-title">Vitamins & Minerals</div>
+                    <div class="parameter-row">
+                        <div class="parameter-item">
+                            <label class="parameter-label">Vitamin B12 <span class="parameter-unit">(pg/mL)</span></label>
+                            <input type="text" class="parameter-input" id="vitamin-b12" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">Vitamin D <span class="parameter-unit">(ng/mL)</span></label>
+                            <input type="text" class="parameter-input" id="vitamin-d" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">Iron <span class="parameter-unit">(μg/dL)</span></label>
+                            <input type="text" class="parameter-input" id="mineral-iron" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">Calcium <span class="parameter-unit">(mg/dL)</span></label>
+                            <input type="text" class="parameter-input" id="mineral-calcium" placeholder="Enter value">
+                        </div>
+                        <div class="parameter-item">
+                            <label class="parameter-label">Magnesium <span class="parameter-unit">(mg/dL)</span></label>
+                            <input type="text" class="parameter-input" id="mineral-magnesium" placeholder="Enter value">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="reset-btn">Reset Form</button>
+                <button type="button" class="btn btn-primary" id="submit-btn">Submit Assessment</button>
+            </div>
+        </form>
+        
+        <div class="summary-container" id="summary-container">
+            <h2 class="summary-title">Advanced Diagnostic Parameters Summary</h2>
+            <div id="summary-content"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default date to today
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0];
+            document.getElementById('visit-date').value = formattedDate;
+            
+            // Set default time to current time
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('visit-time').value = `${hours}:${minutes}`;
+            
+            // Store selected values
+            const selectedValues = {
+                gsr: '',
+                tewl: '',
+                hrv: {
+                    sdnn: '',
+                    rmssd: '',
+                    lfhf: ''
+                },
+                labs: {
+                    glucose: {
+                        fasting: '',
+                        pp: '',
+                        hba1c: ''
+                    },
+                    lipids: {
+                        total: '',
+                        ldl: '',
+                        hdl: '',
+                        triglycerides: ''
+                    },
+                    liver: {
+                        ast: '',
+                        alt: '',
+                        ggt: '',
+                        bilirubin: ''
+                    },
+                    kidney: {
+                        creatinine: '',
+                        egfr: '',
+                        urea: '',
+                        microalbumin: ''
+                    },
+                    thyroid: {
+                        tsh: '',
+                        t3: '',
+                        t4: ''
+                    },
+                    inflammatory: {
+                        crp: '',
+                        esr: ''
+                    },
+                    hormones: {
+                        insulin: '',
+                        cortisol: '',
+                        testosterone: '',
+                        estrogen: '',
+                        progesterone: ''
+                    },
+                    vitamins: {
+                        b12: '',
+                        d: '',
+                        iron: '',
+                        calcium: '',
+                        magnesium: ''
+                    }
+                }
+            };
+            
+            // GSR assessment selection handling
+            document.querySelectorAll('#gsr-assessment .assessment-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove selected class from all GSR cards
+                    document.querySelectorAll('#gsr-assessment .assessment-card').forEach(c => {
+                        c.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked card
+                    this.classList.add('selected');
+                    
+                    // Store the selected value
+                    selectedValues.gsr = this.getAttribute('data-value');
+                });
+            });
+            
+            // TEWL assessment selection handling
+            document.querySelectorAll('#tewl-assessment .assessment-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove selected class from all TEWL cards
+                    document.querySelectorAll('#tewl-assessment .assessment-card').forEach(c => {
+                        c.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked card
+                    this.classList.add('selected');
+                    
+                    // Store the selected value
+                    selectedValues.tewl = this.getAttribute('data-value');
+                });
+            });
+            
+            // Reset button handler
+            document.getElementById('reset-btn').addEventListener('click', function() {
+                // Clear patient info
+                document.getElementById('patient-name').value = '';
+                document.getElementById('patient-id').value = '';
+                document.getElementById('patient-age').value = '';
+                document.getElementById('patient-gender').value = '';
+                
+                // Clear all inputs
+                document.querySelectorAll('input[type="text"]').forEach(input => {
+                    input.value = '';
+                });
+                
+                // Clear all selections
+                document.querySelectorAll('.assessment-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                
+                // Reset stored values
+                selectedValues.gsr = '';
+                selectedValues.tewl = '';
+                selectedValues.hrv = { sdnn: '', rmssd: '', lfhf: '' };
+                selectedValues.labs = {
+                    glucose: { fasting: '', pp: '', hba1c: '' },
+                    lipids: { total: '', ldl: '', hdl: '', triglycerides: '' },
+                    liver: { ast: '', alt: '', ggt: '', bilirubin: '' },
+                    kidney: { creatinine: '', egfr: '', urea: '', microalbumin: '' },
+                    thyroid: { tsh: '', t3: '', t4: '' },
+                    inflammatory: { crp: '', esr: '' },
+                    hormones: { insulin: '', cortisol: '', testosterone: '', estrogen: '', progesterone: '' },
+                    vitamins: { b12: '', d: '', iron: '', calcium: '', magnesium: '' }
+                };
+                
+                // Hide summary
+                document.getElementById('summary-container').style.display = 'none';
+                document.getElementById('success-alert').style.display = 'none';
+            });
+            
+            // Submit button handler
+            document.getElementById('submit-btn').addEventListener('click', function() {
+                // Validate required fields
+                const patientName = document.getElementById('patient-name').value.trim();
+                const patientId = document.getElementById('patient-id').value.trim();
+                const patientAge = document.getElementById('patient-age').value;
+                const patientGender = document.getElementById('patient-gender').value;
+                const visitDate = document.getElementById('visit-date').value;
+                const visitTime = document.getElementById('visit-time').value;
+                
+                if (!patientName || !patientId || !patientAge || !patientGender || !visitDate || !visitTime) {
+                    alert('Please fill in all required fields in Patient Information section');
+                    return;
+                }
+                
+                // Collect HRV data
+                selectedValues.hrv.sdnn = document.getElementById('hrv-sdnn').value;
+                selectedValues.hrv.rmssd = document.getElementById('hrv-rmssd').value;
+                selectedValues.hrv.lfhf = document.getElementById('hrv-lfhf').value;
+                
+                // Collect laboratory data
+                selectedValues.labs.glucose.fasting = document.getElementById('glucose-fasting').value;
+                selectedValues.labs.glucose.pp = document.getElementById('glucose-pp').value;
+                selectedValues.labs.glucose.hba1c = document.getElementById('glucose-hba1c').value;
+                
+                selectedValues.labs.lipids.total = document.getElementById('lipid-total').value;
+                selectedValues.labs.lipids.ldl = document.getElementById('lipid-ldl').value;
+                selectedValues.labs.lipids.hdl = document.getElementById('lipid-hdl').value;
+                selectedValues.labs.lipids.triglycerides = document.getElementById('lipid-triglycerides').value;
+                
+                selectedValues.labs.liver.ast = document.getElementById('liver-ast').value;
+                selectedValues.labs.liver.alt = document.getElementById('liver-alt').value;
+                selectedValues.labs.liver.ggt = document.getElementById('liver-ggt').value;
+                selectedValues.labs.liver.bilirubin = document.getElementById('liver-bilirubin').value;
+                
+                selectedValues.labs.kidney.creatinine = document.getElementById('kidney-creatinine').value;
+                selectedValues.labs.kidney.egfr = document.getElementById('kidney-egfr').value;
+                selectedValues.labs.kidney.urea = document.getElementById('kidney-urea').value;
+                selectedValues.labs.kidney.microalbumin = document.getElementById('kidney-microalbumin').value;
+                
+                selectedValues.labs.thyroid.tsh = document.getElementById('thyroid-tsh').value;
+                selectedValues.labs.thyroid.t3 = document.getElementById('thyroid-t3').value;
+                selectedValues.labs.thyroid.t4 = document.getElementById('thyroid-t4').value;
+                
+                selectedValues.labs.inflammatory.crp = document.getElementById('inflammatory-crp').value;
+                selectedValues.labs.inflammatory.esr = document.getElementById('inflammatory-esr').value;
+                
+                selectedValues.labs.hormones.insulin = document.getElementById('hormone-insulin').value;
+                selectedValues.labs.hormones.cortisol = document.getElementById('hormone-cortisol').value;
+                selectedValues.labs.hormones.testosterone = document.getElementById('hormone-testosterone').value;
+                selectedValues.labs.hormones.estrogen = document.getElementById('hormone-estrogen').value;
+                selectedValues.labs.hormones.progesterone = document.getElementById('hormone-progesterone').value;
+                
+                selectedValues.labs.vitamins.b12 = document.getElementById('vitamin-b12').value;
+                selectedValues.labs.vitamins.d = document.getElementById('vitamin-d').value;
+                selectedValues.labs.vitamins.iron = document.getElementById('mineral-iron').value;
+                selectedValues.labs.vitamins.calcium = document.getElementById('mineral-calcium').value;
+                selectedValues.labs.vitamins.magnesium = document.getElementById('mineral-magnesium').value;
+                
+                // Show summary
+                displaySummary();
+                
+                // Show success message
+                document.getElementById('success-alert').style.display = 'block';
+                
+                // Save data to text file
+                saveToTextFile();
+            });
+            
+            // Display summary of assessment
+            function displaySummary() {
+                const summaryContent = document.getElementById('summary-content');
+                summaryContent.innerHTML = '';
+                
+                // Patient info
+                const patientInfoDiv = document.createElement('div');
+                patientInfoDiv.className = 'summary-section';
+                
+                const patientInfoTitle = document.createElement('h3');
+                patientInfoTitle.className = 'summary-section-title';
+                patientInfoTitle.textContent = 'Patient Information';
+                patientInfoDiv.appendChild(patientInfoTitle);
+                
+                const patientInfoList = document.createElement('ul');
+                patientInfoList.className = 'summary-list';
+                
+                const patientName = document.getElementById('patient-name').value;
+                const patientId = document.getElementById('patient-id').value;
+                const patientAge = document.getElementById('patient-age').value;
+                const patientGender = document.getElementById('patient-gender').value;
+                const visitDate = document.getElementById('visit-date').value;
+                const visitTime = document.getElementById('visit-time').value;
+                
+                patientInfoList.innerHTML = `
+                    <li class="summary-item">Name: ${patientName}</li>
+                    <li class="summary-item">ID: ${patientId}</li>
+                    <li class="summary-item">Age: ${patientAge}</li>
+                    <li class="summary-item">Gender: ${patientGender}</li>
+                    <li class="summary-item">Visit Date: ${visitDate}</li>
+                    <li class="summary-item">Visit Time: ${visitTime}</li>
+                `;
+                
+                patientInfoDiv.appendChild(patientInfoList);
+                summaryContent.appendChild(patientInfoDiv);
+                
+                // Advanced Diagnostic Parameters
+                const diagnosticDiv = document.createElement('div');
+                diagnosticDiv.className = 'summary-section';
+                
+                const diagnosticTitle = document.createElement('h3');
+                diagnosticTitle.className = 'summary-section-title';
+                diagnosticTitle.textContent = 'Advanced Diagnostic Parameters';
+                diagnosticDiv.appendChild(diagnosticTitle);
+                
+                const diagnosticList = document.createElement('ul');
+                diagnosticList.className = 'summary-list';
+                
+                let diagnosticHTML = '';
+                
+                // HRV
+                if (selectedValues.hrv.sdnn || selectedValues.hrv.rmssd || selectedValues.hrv.lfhf) {
+                    diagnosticHTML += `
+                        <li class="summary-item"><strong>HRV:</strong> 
+                            ${selectedValues.hrv.sdnn ? `SDNN: ${selectedValues.hrv.sdnn} ms` : ''}
+                            ${selectedValues.hrv.rmssd ? ` | RMSSD: ${selectedValues.hrv.rmssd} ms` : ''}
+                            ${selectedValues.hrv.lfhf ? ` | LF/HF: ${selectedValues.hrv.lfhf}` : ''}
+                        </li>
+                    `;
+                }
+                
+                // GSR
+                if (selectedValues.gsr) {
+                    diagnosticHTML += `<li class="summary-item"><strong>GSR Stress Level:</strong> ${selectedValues.gsr}</li>`;
+                }
+                
+                // TEWL
+                if (selectedValues.tewl) {
+                    diagnosticHTML += `<li class="summary-item"><strong>TEWL Hydration:</strong> ${selectedValues.tewl}</li>`;
+                }
+                
+                diagnosticList.innerHTML = diagnosticHTML;
+                diagnosticDiv.appendChild(diagnosticList);
+                summaryContent.appendChild(diagnosticDiv);
+                
+                // Laboratory Results
+                const labDiv = document.createElement('div');
+                labDiv.className = 'summary-section';
+                
+                const labTitle = document.createElement('h3');
+                labTitle.className = 'summary-section-title';
+                labTitle.textContent = 'Laboratory Results';
+                labDiv.appendChild(labTitle);
+                
+                const labList = document.createElement('ul');
+                labList.className = 'summary-list';
+                
+                // Check if any lab values exist
+                let hasLabData = false;
+                let labHTML = '';
+                
+                // Glucose
+                if (selectedValues.labs.glucose.fasting || selectedValues.labs.glucose.pp || selectedValues.labs.glucose.hba1c) {
+                    hasLabData = true;
+                    labHTML += `<li class="summary-item"><strong>Glucose:</strong> 
+                        ${selectedValues.labs.glucose.fasting ? `Fasting: ${selectedValues.labs.glucose.fasting} mg/dL` : ''}
+                        ${selectedValues.labs.glucose.pp ? ` | PP: ${selectedValues.labs.glucose.pp} mg/dL` : ''}
+                        ${selectedValues.labs.glucose.hba1c ? ` | HbA1c: ${selectedValues.labs.glucose.hba1c}%` : ''}
+                    </li>`;
+                }
+                
+                // Lipids
+                if (selectedValues.labs.lipids.total || selectedValues.labs.lipids.ldl || selectedValues.labs.lipids.hdl || selectedValues.labs.lipids.triglycerides) {
+                    hasLabData = true;
+                    labHTML += `<li class="summary-item"><strong>Lipids:</strong> 
+                        ${selectedValues.labs.lipids.total ? `Total: ${selectedValues.labs.lipids.total} mg/dL` : ''}
+                        ${selectedValues.labs.lipids.ldl ? ` | LDL: ${selectedValues.labs.lipids.ldl} mg/dL` : ''}
+                        ${selectedValues.labs.lipids.hdl ? ` | HDL: ${selectedValues.labs.lipids.hdl} mg/dL` : ''}
+                        ${selectedValues.labs.lipids.triglycerides ? ` | TG: ${selectedValues.labs.lipids.triglycerides} mg/dL` : ''}
+                    </li>`;
+                }
+                
+                // Add similar checks for other lab categories...
+                
+                if (!hasLabData) {
+                    labHTML = '<li class="summary-item">No laboratory data entered</li>';
+                }
+                
+                labList.innerHTML = labHTML;
+                labDiv.appendChild(labList);
+                summaryContent.appendChild(labDiv);
+                
+                document.getElementById('summary-container').style.display = 'block';
+            }
+            
+            // Save data to text file
+            function saveToTextFile() {
+                // Get patient information
+                const patientName = document.getElementById('patient-name').value.trim();
+                const patientId = document.getElementById('patient-id').value.trim();
+                const patientAge = document.getElementById('patient-age').value;
+                const patientGender = document.getElementById('patient-gender').value;
+                const visitDate = document.getElementById('visit-date').value;
+                const visitTime = document.getElementById('visit-time').value;
+                
+                // Create a formatted string with the data
+                let dataString = "";
+                
+                // Create the data row with pipe-separated values
+                dataString += `${patientName}|${patientId}|${patientAge}|${patientGender}|${visitDate}|${visitTime}|`;
+                
+                // HRV data
+                dataString += `${selectedValues.hrv.sdnn}|${selectedValues.hrv.rmssd}|${selectedValues.hrv.lfhf}|`;
+                
+                // GSR and TEWL
+                dataString += `${selectedValues.gsr}|${selectedValues.tewl}|`;
+                
+                // Laboratory data - Glucose
+                dataString += `${selectedValues.labs.glucose.fasting}|${selectedValues.labs.glucose.pp}|${selectedValues.labs.glucose.hba1c}|`;
+                
+                // Lipids
+                dataString += `${selectedValues.labs.lipids.total}|${selectedValues.labs.lipids.ldl}|${selectedValues.labs.lipids.hdl}|${selectedValues.labs.lipids.triglycerides}|`;
+                
+                // Liver
+                dataString += `${selectedValues.labs.liver.ast}|${selectedValues.labs.liver.alt}|${selectedValues.labs.liver.ggt}|${selectedValues.labs.liver.bilirubin}|`;
+                
+                // Kidney
+                dataString += `${selectedValues.labs.kidney.creatinine}|${selectedValues.labs.kidney.egfr}|${selectedValues.labs.kidney.urea}|${selectedValues.labs.kidney.microalbumin}|`;
+                
+                // Thyroid
+                dataString += `${selectedValues.labs.thyroid.tsh}|${selectedValues.labs.thyroid.t3}|${selectedValues.labs.thyroid.t4}|`;
+                
+                // Inflammatory
+                dataString += `${selectedValues.labs.inflammatory.crp}|${selectedValues.labs.inflammatory.esr}|`;
+                
+                // Hormones
+                dataString += `${selectedValues.labs.hormones.insulin}|${selectedValues.labs.hormones.cortisol}|${selectedValues.labs.hormones.testosterone}|${selectedValues.labs.hormones.estrogen}|${selectedValues.labs.hormones.progesterone}|`;
+                
+                // Vitamins/Minerals
+                dataString += `${selectedValues.labs.vitamins.b12}|${selectedValues.labs.vitamins.d}|${selectedValues.labs.vitamins.iron}|${selectedValues.labs.vitamins.calcium}|${selectedValues.labs.vitamins.magnesium}\n`;
+                
+                // Check if file exists and read existing data
+                let existingData = "";
+                try {
+                    // This is a simplified approach - in a real application, you would use server-side code
+                    // to read the existing file
+                    console.log("In a real application, we would read the existing file here");
+                } catch (e) {
+                    // File doesn't exist yet, create header
+                    existingData = "Patient Name|Patient ID|Age|Gender|Visit Date|Visit Time|HRV SDNN|HRV RMSSD|HRV LF/HF|GSR Stress|TEWL Hydration|Glucose Fasting|Glucose PP|HbA1c|Cholesterol Total|LDL|HDL|Triglycerides|AST|ALT|GGT|Bilirubin|Creatinine|eGFR|Urea|Microalbumin|TSH|T3|T4|CRP|ESR|Insulin|Cortisol|Testosterone|Estrogen|Progesterone|Vitamin B12|Vitamin D|Iron|Calcium|Magnesium\n";
+                }
+                
+                // Create a blob with the data
+                const blob = new Blob([existingData + dataString], { type: 'text/plain' });
+                
+                // Create a download link
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'input-form-e.txt';
+                
+                // Trigger the download
+                document.body.appendChild(a);
+                a.click();
+                
+                // Clean up
+                setTimeout(() => {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(a.href);
+                }, 100);
+            }
+        });
+    </script>
+</body>
+</html>
